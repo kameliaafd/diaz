@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diaz's Profile </title>
+    
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Header Profil -->
+        <header class="profile-header">
+            <div class="profile-avatar">
+                <img src="profil.png" alt="Foto Profil Diaz">
+            </div>
+            <h1>Hi, I'm Diaz</h1>
+            <p class="bio">🌊 Welcome To Diaz's World 🌊 <br>
+            Ga banyak basa-basi, ini sedikit tentang gue. 🧊
+            </p>
+
+            <!-- Social Media Links -->
+            <div class="social-links">
+                <a href="https://instagram.com/fadiazz__" target="_blank" class="social-btn instagram">
+                    <i class="fa-brands fa-instagram"></i> Instagram
+                </a>
+                <a href="https://tiktok.com/@username_kamu" target="_blank" class="social-btn tiktok">
+                    <i class="fa-brands fa-tiktok"></i> TikTok
+                </a>
+            </div>
+        </header>
+
+        <hr class="divider">
+
+        <!-- Section Favorite Movie -->
+        <section class="section">
+            <h2><i class="fa-solid fa-film"></i> Diaz's Fav Movie</h2>
+            <p class="section-desc">Home Sweet Loan</p>
+
+            <div class="video-wrapper">
+                <video id="mainVideo" controls poster="poster.jpg">
+                    <source src="hsl.mp4" type="video/mp4">
+                    Browsermu tidak mendukung tag video.
+                </video>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- Section Galeri (6 Foto) -->
+        <section class="section">
+            <h2><i class="fa-solid fa-images"></i> Diaz's Memories</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="1.png" alt="Galeri 1" onerror="this.onerror=null; this.src='1.jpg';"></div>
+                <div class="gallery-item"><img src="2.png" alt="Galeri 2" onerror="this.onerror=null; this.src='2.jpg';"></div>
+                <div class="gallery-item"><img src="3.png" alt="Galeri 3" onerror="this.onerror=null; this.src='3.jpg';"></div>
+                <div class="gallery-item"><img src="4.png" alt="Galeri 4" onerror="this.onerror=null; this.src='4.jpg';"></div>
+                <div class="gallery-item"><img src="5.png" alt="Galeri 5" onerror="this.onerror=null; this.src='5.jpg';"></div>
+                <div class="gallery-item"><img src="6.png" alt="Galeri 6" onerror="this.onerror=null; this.src='6.jpg';"></div>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- Section Diaz's Fav Song -->
+        <section class="section">
+            <div class="audio-player">
+                <h2><i class="fa-solid fa-music"></i> Diaz's Fav Song</h2>
+                <p class="section-desc">Oasis - Wonderwall</p>
+                <audio id="bgAudio" controls loop>
+                    <source src="lagu.mp3" type="audio/mpeg">
+                    Browsermu tidak mendukung elemen audio.
+                </audio>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- JavaScript Otomatisasi Antara Video dan Audio -->
+    <script>
+        const mainVideo = document.getElementById('mainVideo');
+        const bgAudio = document.getElementById('bgAudio');
+
+        // Autoplay lagu saat ada interaksi/klik pertama pada halaman
+        document.addEventListener('click', function startAudio() {
+            bgAudio.play().then(() => {
+                document.removeEventListener('click', startAudio);
+            }).catch(error => {
+                console.log("Autoplay tercegah aturan browser:", error);
+            });
+        }, { once: true });
+
+        // 1. Jika tombol play video ditekan -> PAUSE musik latar
+        mainVideo.addEventListener('play', function() {
+            if (!bgAudio.paused) {
+                bgAudio.pause();
+            }
+        });
+
+        // 2. Jika tombol pause video ditekan -> RESUME/Lanjutkan musik latar
+        mainVideo.addEventListener('pause', function() {
+            bgAudio.play();
+        });
+
+        // 3. Jika durasi video selesai -> RESUME/Lanjutkan musik latar
+        mainVideo.addEventListener('ended', function() {
+            bgAudio.play();
+        });
+    </script>
+
+</body>
+</html>
