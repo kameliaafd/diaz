@@ -10,6 +10,9 @@ body {
     color: #1e3a8a;
     min-height: 100vh;
     padding: 30px 15px;
+
+
+
 }
 
 .container {
@@ -103,8 +106,21 @@ h1 {
 
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    /* Mengunci tampilan agar persis 3 kolom ke samping */
+    grid-template-columns: repeat(3, 1fr); 
     gap: 12px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 140px; /* Tinggi gambar disesuaikan agar proporsional */
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.04);
 }
 
 .gallery-item img {
